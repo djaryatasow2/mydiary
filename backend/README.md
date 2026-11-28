@@ -25,6 +25,7 @@ Tests : `python manage.py test`
 | POST | `/api/auth/login/` | Connexion → `access` + `refresh` |
 | POST | `/api/auth/refresh/` | Renouveler le token |
 | GET/PATCH | `/api/auth/me/` | Mon profil (fuseau, heure de rappel…) |
+| GET | `/health/` | Contrôle de disponibilité (Render) |
 | CRUD | `/api/journal/entries/` | Journal (`?search=`, `?mood=`, `?date__gte=`, `?tags__name=`) |
 | GET | `/api/journal/entries/today/` | Entrées d'aujourd'hui |
 | GET | `/api/journal/entries/stats/` | Série (streak), total, humeurs, a écrit aujourd'hui |
@@ -36,6 +37,12 @@ Tests : `python manage.py test`
 | GET | `/api/quran/search/?q=...&limit=30` | Recherche dans les versets (arabe, latin, français) |
 
 Les requêtes protégées demandent l'en-tête `Authorization: Bearer <access>`. Les endpoints du Coran sont publics.
+
+## Production
+
+En production, Django sert aussi le build React (`frontend/dist`) et les fichiers statiques via WhiteNoise. Le fichier `render.yaml` à la racine décrit le service Render, et `entrypoint.sh` lance les migrations, crée le compte démo (`demo` / `Demo1234!`) puis démarre Gunicorn.
+
+Variables principales : `DJANGO_DEBUG=False`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DATABASE_URL` (PostgreSQL Supabase), `AI_API_KEY` (optionnelle). Voir le README principal pour la procédure complète.
 
 ## Coran
 

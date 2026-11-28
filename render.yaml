@@ -15,5 +15,3 @@ services:
         value: ".onrender.com"
       - key: DATABASE_URL
         sync: false
-      - key: AI_API_KEY
-        sync: false

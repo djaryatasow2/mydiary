@@ -56,3 +56,66 @@ La page `/islam` (raccourci **Islam** sur l'accueil, icône lune dans l'en-tête
 Le contenu est stocké côté frontend dans `frontend/src/islamContent.js` et affiché par `frontend/src/pages/IslamGuide.jsx`. Un avertissement rappelle que les détails varient selon l'école juridique et qu'il faut consulter une personne qualifiée pour une situation personnelle.
 
 Détails : `backend/README.md` et `frontend/README.md`.
+
+## Déploiement public (Render + Supabase)
+
+L'application est prévue pour tourner sur **une seule URL** : Django sert l'API et le build React (`frontend/dist`). Le `Dockerfile` construit React, collecte les fichiers statiques et lance Gunicorn. Le fichier `render.yaml` décrit le service.
+
+### 1. Créer la base PostgreSQL gratuite (Supabase)
+
+1. Crée un projet sur [supabase.com](https://supabase.com).
+2. Va dans **Project Settings → Database → Connection string**.
+3. Choisis **Session pooler** (connexion IPv4, recommandée pour Render).
+4. Copie l'URI et remplace `[YOUR-PASSWORD]` par le mot de passe de la base.
+5. Garde `?sslmode=require` à la fin de l'URL.
+
+### 2. Publier le code sur GitHub
+
+Le dépôt local est déjà initialisé. Crée un dépôt **privé** sur GitHub, puis :
+
+```bash
+git remote add origin https://github.com/TON-COMPTE/mydiary.git
+git push -u origin main
+```
+
+### 3. Déployer sur Render
+
+1. Va sur [render.com](https://render.com) → **New → Blueprint**.
+2. Sélectionne le dépôt GitHub.
+3. Render lit `render.yaml` et demande `DATABASE_URL` : colle l'URI Supabase.
+4. Lance le déploiement. Le build prend quelques minutes.
+5. Ouvre l'URL `https://mydiary-xxxx.onrender.com`.
+
+Le compte de démonstration est créé automatiquement au démarrage :
+
+- **Identifiant :** `demo`
+- **Mot de passe :** `Demo1234!`
+
+### 4. Variables d'environnement
+
+| Variable | Rôle |
+| --- | --- |
+| `DJANGO_SECRET_KEY` | Générée automatiquement par Render |
+| `DJANGO_DEBUG` | `False` en production |
+| `DJANGO_ALLOWED_HOSTS` | `.onrender.com` |
+| `DATABASE_URL` | URI PostgreSQL Supabase |
+| `AI_API_KEY` | Optionnelle, pour activer la compagne IA |
+
+`AI_API_KEY` peut être ajoutée après le premier déploiement dans **Environment** sur Render, puis **Manual Deploy → Deploy latest commit**.
+
+### 5. Limites de l'offre gratuite
+
+- Render met le service en veille après une période d'inactivité : la première visite peut prendre 30 à 60 secondes.
+- Les fichiers envoyés dans `media/` (avatars) ne sont pas persistants sur le disque gratuit.
+- Supabase peut mettre le projet en pause après une longue période sans activité.
+- Pour une démo YouTube, ouvre l'URL quelques minutes avant l'enregistrement pour réveiller le service.
+
+### 6. Tester le mode production en local
+
+```bash
+cd frontend && npm run build
+cd ../backend
+DJANGO_DEBUG=False DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 python manage.py runserver
+```
+
+Puis ouvre `http://127.0.0.1:8000/`.
