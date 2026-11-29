@@ -1,4 +1,4 @@
-# MyDiary
+﻿# MyDiary
 
 Application web de journaling : journal, notes, chrono / minuteur / alarmes, compagne IA, **Coran complet avec aide à la récitation**, **compteur de Tasbih**, **guide islamique (hadiths, ablutions, tayammum, essentiels et vie de la femme)**, et bientôt dates importantes, lettres et notifications.
 
@@ -59,7 +59,7 @@ Détails : `backend/README.md` et `frontend/README.md`.
 
 ## Déploiement public (Render)
 
-**Démo en ligne :** <https://incl-converter-mesa-hit.trycloudflare.com> (tunnel temporaire)
+**Démo en ligne :** <https://freely-large-syndicate-totally.trycloudflare.com> (tunnel temporaire)
 **Dépôt :** <https://github.com/djaryatasow2/mydiary>
 **Déploiement Render en un clic :** <https://render.com/deploy?repo=https://github.com/djaryatasow2/mydiary>
 
