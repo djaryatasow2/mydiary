@@ -59,7 +59,7 @@ Détails : `backend/README.md` et `frontend/README.md`.
 
 ## Déploiement public (Render)
 
-**Démo en ligne :** <https://freely-large-syndicate-totally.trycloudflare.com> (tunnel temporaire)
+**Démo en ligne :** <https://djaryatasow2.github.io/mydiary/> (redirige vers le tunnel de démonstration)
 **Dépôt :** <https://github.com/djaryatasow2/mydiary>
 **Déploiement Render en un clic :** <https://render.com/deploy?repo=https://github.com/djaryatasow2/mydiary>
 
