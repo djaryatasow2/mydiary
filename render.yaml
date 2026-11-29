@@ -13,5 +13,5 @@ services:
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com"
-      - key: DATABASE_URL
-        sync: false
+      # Base SQLite par défaut : idéale pour une démo gratuite.
+      # Pour une base durable, ajoutez DATABASE_URL (Supabase) dans le dashboard Render.

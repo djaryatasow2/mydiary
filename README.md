@@ -57,11 +57,17 @@ Le contenu est stocké côté frontend dans `frontend/src/islamContent.js` et af
 
 Détails : `backend/README.md` et `frontend/README.md`.
 
-## Déploiement public (Render + Supabase)
+## Déploiement public (Render)
+
+**Démo en ligne :** <https://incl-converter-mesa-hit.trycloudflare.com> (tunnel temporaire)
+**Dépôt :** <https://github.com/djaryatasow2/mydiary>
+**Déploiement Render en un clic :** <https://render.com/deploy?repo=https://github.com/djaryatasow2/mydiary>
 
 L'application est prévue pour tourner sur **une seule URL** : Django sert l'API et le build React (`frontend/dist`). Le `Dockerfile` construit React, collecte les fichiers statiques et lance Gunicorn. Le fichier `render.yaml` décrit le service.
 
-### 1. Créer la base PostgreSQL gratuite (Supabase)
+### 1. (Optionnel) Créer une base PostgreSQL gratuite (Supabase)
+
+Par défaut, le déploiement utilise SQLite : aucun compte Supabase n'est nécessaire pour la démo. Pour conserver les données entre deux redéploiements, crée une base PostgreSQL et ajoute son URI dans `DATABASE_URL` sur Render.
 
 1. Crée un projet sur [supabase.com](https://supabase.com).
 2. Va dans **Project Settings → Database → Connection string**.
@@ -69,22 +75,19 @@ L'application est prévue pour tourner sur **une seule URL** : Django sert l'API
 4. Copie l'URI et remplace `[YOUR-PASSWORD]` par le mot de passe de la base.
 5. Garde `?sslmode=require` à la fin de l'URL.
 
-### 2. Publier le code sur GitHub
+### 2. Code source
 
-Le dépôt local est déjà initialisé. Crée un dépôt **privé** sur GitHub, puis :
-
-```bash
-git remote add origin https://github.com/TON-COMPTE/mydiary.git
-git push -u origin main
-```
+Le code est déjà publié sur GitHub : <https://github.com/djaryatasow2/mydiary>.
 
 ### 3. Déployer sur Render
 
-1. Va sur [render.com](https://render.com) → **New → Blueprint**.
-2. Sélectionne le dépôt GitHub.
-3. Render lit `render.yaml` et demande `DATABASE_URL` : colle l'URI Supabase.
+1. Ouvre le lien **Deploy to Render** ci-dessus (ou [render.com](https://render.com) → **New → Blueprint**).
+2. Connecte-toi avec GitHub et autorise Render à lire le dépôt `djaryatasow2/mydiary`.
+3. Render lit `render.yaml`. Aucune variable obligatoire : le service démarre avec SQLite.
 4. Lance le déploiement. Le build prend quelques minutes.
 5. Ouvre l'URL `https://mydiary-xxxx.onrender.com`.
+
+Pour une base durable, ajoute `DATABASE_URL` dans **Environment** sur Render, puis relance un déploiement.
 
 Le compte de démonstration est créé automatiquement au démarrage :
 
@@ -98,7 +101,7 @@ Le compte de démonstration est créé automatiquement au démarrage :
 | `DJANGO_SECRET_KEY` | Générée automatiquement par Render |
 | `DJANGO_DEBUG` | `False` en production |
 | `DJANGO_ALLOWED_HOSTS` | `.onrender.com` |
-| `DATABASE_URL` | URI PostgreSQL Supabase |
+| `DATABASE_URL` | Optionnelle : URI PostgreSQL (Supabase) pour une base durable |
 | `AI_API_KEY` | Optionnelle, pour activer la compagne IA |
 
 `AI_API_KEY` peut être ajoutée après le premier déploiement dans **Environment** sur Render, puis **Manual Deploy → Deploy latest commit**.
@@ -107,7 +110,8 @@ Le compte de démonstration est créé automatiquement au démarrage :
 
 - Render met le service en veille après une période d'inactivité : la première visite peut prendre 30 à 60 secondes.
 - Les fichiers envoyés dans `media/` (avatars) ne sont pas persistants sur le disque gratuit.
-- Supabase peut mettre le projet en pause après une longue période sans activité.
+- Sans `DATABASE_URL`, la base SQLite est réinitialisée à chaque redéploiement ; le compte et les données de démo sont recréés automatiquement.
+- Avec Supabase, le projet peut être mis en pause après une longue période sans activité.
 - Pour une démo YouTube, ouvre l'URL quelques minutes avant l'enregistrement pour réveiller le service.
 
 ### 6. Tester le mode production en local
