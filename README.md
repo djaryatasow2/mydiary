@@ -59,7 +59,7 @@ Détails : `backend/README.md` et `frontend/README.md`.
 
 ## Déploiement public (Render)
 
-**Démo en ligne :** <https://djaryatasow2.github.io/mydiary/> (redirige vers le tunnel de démonstration)
+**Démo en ligne :** <https://mydiarydemo.pythonanywhere.com/> — compte `demo` / `Demo1234!`
 **Dépôt :** <https://github.com/djaryatasow2/mydiary>
 **Déploiement Render en un clic :** <https://render.com/deploy?repo=https://github.com/djaryatasow2/mydiary>
 
